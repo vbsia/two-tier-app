@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="top-bar">
+        <h1>Employee Directory</h1>
+        <a class="button" href="{{ url_for('add') }}">+ Add Employee</a>
+    </div>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.role }}</td>
+            <td>{{ emp.status }}</td>
+            <td>
+                <a class="button" href="{{ url_for('edit', emp_id=emp.id) }}">Edit</a>
+                <a class="button delete" href="{{ url_for('delete', emp_id=emp.id) }}" onclick="return confirm('Delete this employee?');">Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No employees yet. Add one!</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}
